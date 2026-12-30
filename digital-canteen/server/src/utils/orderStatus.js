@@ -1,0 +1,24 @@
+export const ORDER_STATUS = Object.freeze({
+  PLACED: 'PLACED',
+  PREPARING: 'PREPARING',
+  READY: 'READY',
+  COLLECTED: 'COLLECTED',
+});
+
+export const ORDER_STATUS_SEQUENCE = Object.freeze([
+  ORDER_STATUS.PLACED,
+  ORDER_STATUS.PREPARING,
+  ORDER_STATUS.READY,
+  ORDER_STATUS.COLLECTED,
+]);
+
+export const ALLOWED_NEXT_STATUS = Object.freeze({
+  [ORDER_STATUS.PLACED]: ORDER_STATUS.PREPARING,
+  [ORDER_STATUS.PREPARING]: ORDER_STATUS.READY,
+  [ORDER_STATUS.READY]: ORDER_STATUS.COLLECTED,
+  [ORDER_STATUS.COLLECTED]: null,
+});
+
+export function isValidTransition(currentStatus, nextStatus) {
+  return ALLOWED_NEXT_STATUS[currentStatus] === nextStatus;
+}
